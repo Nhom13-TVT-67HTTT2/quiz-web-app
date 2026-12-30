@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cấu hình đề thi - QuizApp</title>
+  <link rel="stylesheet" href="./css/global.css" />
+  <link rel="stylesheet" href="./css/quiz.css" />
+</head>
+<body>
+  <!-- Thanh menu dùng chung (sau này lấy bản chuẩn từ TV1) -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">QuizApp</a>
+      <nav class="nav-links">
+        <a href="index.html">Trang chủ</a>
+        <a href="quiz-setup.html" class="active">Làm bài</a>
+        <a href="leaderboard.html">Bảng xếp hạng</a>
+        <a href="create-quiz.html">Tạo đề</a>
+        <a href="history.html">Lịch sử</a>
+      </nav>
+      <div id="nav-auth" class="nav-auth">
+        <a href="login.html" class="btn btn-outline btn-sm">Đăng nhập</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Đăng ký</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <h1 class="page-title">Cấu hình đề thi</h1>
+    <p class="page-subtitle">Chọn nguồn câu hỏi và tùy chỉnh trước khi làm bài</p>
+
+    <!-- 2 nút chuyển nguồn đề -->
+    <div class="source-tabs">
+      <button type="button" id="tab-api" class="tab-btn active">
+        Đề từ Open Trivia DB API
+      </button>
+      <button type="button" id="tab-custom" class="tab-btn">
+        Bộ đề tự tạo từ cộng đồng
+      </button>
+    </div>
+
+    <!-- TAB 1: Đề từ Open Trivia DB API -->
+    <section id="panel-api" class="card setup-card">
+      <div class="setup-grid">
+        <div class="form-group">
+          <label for="category-select">Chủ đề</label>
+          <select id="category-select">
+            <option value="">Đang tải chủ đề...</option>
+          </select>
+          <p id="category-status" class="inline-status"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="difficulty-select">Độ khó</label>
+          <select id="difficulty-select">
+            <option value="easy">Dễ (easy)</option>
+            <option value="medium" selected>Trung bình (medium)</option>
+            <option value="hard">Khó (hard)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="amount-select">Số câu</label>
+          <select id="amount-select">
+            <option value="5">5 câu</option>
+            <option value="10" selected>10 câu</option>
+            <option value="15">15 câu</option>
+            <option value="20">20 câu</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" id="btn-start-api" class="btn btn-primary btn-block">
+        Bắt đầu thi
+      </button>
+    </section>
+
+    <!-- TAB 2: Bộ đề tự tạo từ cộng đồng -->
+    <section id="panel-custom" class="hidden">
+      <div class="custom-header">
+        <h2>Bộ đề tự tạo từ cộng đồng</h2>
+        <div class="custom-filters">
+          <input
+            type="text"
+            id="custom-search"
+            class="filter-control search-input"
+            placeholder="Tìm theo từ khóa..."
+          />
+          <select id="custom-difficulty-filter" class="filter-control select-sm">
+            <option value="all">Tất cả độ khó</option>
+            <option value="easy">Dễ</option>
+            <option value="medium">Trung bình</option>
+            <option value="hard">Khó</option>
+          </select>
+          <select id="custom-sort" class="filter-control select-sm">
+            <option value="newest">Mới nhất</option>
+            <option value="oldest">Cũ nhất</option>
+            <option value="title">Tên A - Z</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="demo-notice" class="demo-notice hidden">
+        Đang hiển thị dữ liệu mẫu để test giao diện (vì chưa nối Firebase thật).
+      </p>
+
+      <!-- Danh sách thẻ bộ đề sẽ được JS tự đổ vào đây -->
+      <div id="custom-quiz-list" class="grid-cards"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 QuizApp — Ứng dụng trắc nghiệm kiến thức trực tuyến</p>
+    </div>
+  </footer>
+
+  <!-- Khi nào TV1 làm xong js/auth-nav.js thì bỏ dấu chú thích ở dòng dưới -->
+  <!-- <script type="module" src="./js/auth-nav.js"></script> -->
+  <script type="module" src="./js/quiz-setup.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+.TOP {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+body {
+  background-image: url('../assets/background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.btn-DKI {
+    background-color: #F4D06F;
+}
+
+.btn-DKI:hover {
+    background-color: white;
+}
+
+.BANNER {
+    background-color: #FCF6E8;
+    border: 1px solid #EBC042;
+    box-shadow: 0px 2px #E6E2D8;
+}
+
+.EASY, .MEDIUM, .HARD {
+    font-size:small;
+    font-weight:500;
+    border-radius: 12px
+}
+
+.EASY {
+    background-color: #3BBE3F;
+}
+
+.MEDIUM {
+    background-color: #ffc548;
+}
+
+.HARD {
+    background-color: #e43131;
+}

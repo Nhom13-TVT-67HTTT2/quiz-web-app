@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>TVTquiz</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/global.css">
+</head>
+<body>
+  <div class="TOP"style="background-color:#C0191C">
+    <div class="container d-flex justify-content-between align-items-center mx-auto">
+      <a href="index.html">
+        <img src="./assets/logo.png" width="70">
+      </a>
+
+      <ul class="nav d-flex gap-3">
+        <li class="nav-item">
+          <a class="nav-link fw-bold text-white" href="index.html">Trang chủ</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fw-bold text-white" href="quiz-setup.html">Làm bài</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fw-bold text-white" href="leaderboard.html">Bảng xếp hạng</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fw-bold text-white" href="create-quiz.html">Tạo đề</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fw-bold text-white" href="history.html">Lịch sử</a>
+        </li>
+      </ul>
+
+      <div class="d-flex gap-2" id="auth-nav">
+        <a href="login.html" class="btn btn-outline-light fw-bold">Đăng nhập</a>
+        <a href="register.html" class="btn fw-bold btn-DKI">Đăng ký</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container my-4">
+    <div class="BANNER text-center rounded-4 mb-4 py-5">
+      <h1 class="fw-bold " style="color:#5C1B0C">Chinh phục kiến thức mỗi ngày</h1>
+      <p>Luyện tập trắc nghiệm đa chủ đề từ Open Triva DB hoặc tự tạo bộ đề của riêng bạn.</p>
+      <a href="quiz-setup.html" class="btn btn-lg text-white rounded-2" style="background-color: #C0191C;">Bắt đầu ngay</a>
+    </div>
+
+    <div class="container" style="max-width: 800px;">
+      <input 
+        type="text"
+        id="TIMKIEM"
+        class="form-control form-control-lg rounded-pill"
+        placeholder="🔎︎ Tìm kiếm chủ đề (ví dụ: Công nghệ thông tin, Khoa học, Lịch sử,...)"
+      >
+    </div>
+  </div>
+
+  <div class="container rounded-2 py-2">
+    <h3 class="fw-bold mb-4" style="color:#C0191C">Chủ đề phổ biến</h3>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-4">
+        <div class="card h-100">
+          <img src="./assets/art.jpg">
+          <div class="card-body">
+            <span class="badge EASY mb-2">Dễ</span>
+            <h4 class="fw-bold" style="color:#C0191C">Art</h4>
+            <p>Hội họa, kiến trúc, điêu khắc và các kiệt tác nghệ thuật.</p>
+            <a href="quiz-setup.html" class="btn btn-lg text-white rounded-2 w-100" style="background-color: #C0191C;">Chọn chủ đề</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100">
+          <img src="./assets/history.jpg">
+          <div class="card-body">
+            <span class="badge HARD mb-2">Khó</span>
+            <h4 class="fw-bold" style="color:#C0191C">History</h4>
+            <p>Dấu mốc, sự kiện trọng đại và nhân vật lịch sử thế giới.</p>
+            <a href="quiz-setup.html" class="btn btn-lg text-white rounded-2 w-100" style="background-color: #C0191C;">Chọn chủ đề</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100">
+          <img src="./assets/geography.jpg">
+          <div class="card-body">
+            <span class="badge EASY mb-2">Dễ</span>
+            <h4 class="fw-bold" style="color:#C0191C">Geography</h4>
+            <p>Quốc gia, thủ đô, địa hình và kỳ quan thiên nhiên.</p>
+            <a href="quiz-setup.html" class="btn btn-lg text-white rounded-2 w-100" style="background-color: #C0191C;">Chọn chủ đề</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100">
+          <img src="./assets/science_nature.jpg">
+          <div class="card-body">
+            <span class="badge MEDIUM mb-2">Trung bình</span>
+            <h4 class="fw-bold" style="color:#C0191C">Science & Nature</h4>
+            <p>Bí ẩn vũ trụ, tự nhiên, động thực vật và khoa học.</p>
+            <a href="quiz-setup.html" class="btn btn-lg text-white rounded-2 w-100" style="background-color: #C0191C;">Chọn chủ đề</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100">
+          <img src="./assets/computer.jpg">
+          <div class="card-body">
+            <span class="badge HARD mb-2">Khó</span>
+            <h4 class="fw-bold" style="color:#C0191C">Computer</h4>
+            <p>Kiến thức phần cứng, phần mềm, Internet và công nghệ.</p>
+            <a href="quiz-setup.html" class="btn btn-lg text-white rounded-2 w-100" style="background-color: #C0191C;">Chọn chủ đề</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100">
+          <img src="./assets/music.jpg">
+          <div class="card-body">
+            <span class="badge MEDIUM mb-2">Trung bình</span>
+            <h4 class="fw-bold" style="color:#C0191C">Music</h4>
+            <p>Nhạc cụ, thể loại, nhạc lý và những ca khúc nổi tiếng.</p>
+            <a href="quiz-setup.html" class="btn btn-lg text-white rounded-2 w-100" style="background-color: #C0191C;">Chọn chủ đề</a>
+          </div>
+        </div>
+      </div>
+
+    </div> 
+  </div>
+
+  <footer class="text-center py-3 mt-5 border-top" style="background-color: #fff5e6; color: #5c4033;">
+    <div class="container">
+      <p class="mb-0 small">
+        © 2026 TVT Quiz — Nhóm 13 (67HTTT2) • Hệ thống trắc nghiệm kiến thức trực tuyến • Phiên bản 1.0.0
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

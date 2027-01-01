@@ -2,9 +2,6 @@ import { db } from "./firebase-config.js";
 import { collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { fetchCategories } from "./quiz-api.js";
 
-// ============================================================
-// PHẦN 1: LẤY THẺ HTML & XỬ LÝ CHUYỂN TAB
-// ============================================================
 const tabApi = document.getElementById("tab-api");
 const tabCustom = document.getElementById("tab-custom");
 const panelApi = document.getElementById("panel-api");
@@ -22,7 +19,6 @@ const customSort = document.getElementById("custom-sort");
 const customQuizList = document.getElementById("custom-quiz-list");
 
 let allCustomQuizzes = [];
-let hasScrolledToPreset = false;
 
 function switchTab(source) {
   if (source === "custom") {
@@ -41,9 +37,6 @@ function switchTab(source) {
 tabApi.addEventListener("click", () => switchTab("api"));
 tabCustom.addEventListener("click", () => switchTab("custom"));
 
-// ============================================================
-// PHẦN 2: ĐỌC THAM SỐ TỪ URL
-// ============================================================
 const params = new URLSearchParams(window.location.search);
 const presetCategory = params.get("category");
 const presetSource = params.get("source");
@@ -55,9 +48,6 @@ if (presetSource === "custom") {
   switchTab("api");
 }
 
-// ============================================================
-// PHẦN 3: TẢI DỮ LIỆU ĐỘNG BẰNG async/await + try/catch
-// ============================================================
 async function loadCategories() {
   categoryStatus.className = "inline-status mb-0";
   categoryStatus.textContent = "Đang tải danh sách chủ đề...";
@@ -104,22 +94,25 @@ async function loadCategories() {
   }
 }
 
-btnStartApi.addEventListener("click", () => {
+btnStartApi.addEventListener("click", function () {
   const category = categorySelect.value;
-  const selectedOpt = categorySelect.options[categorySelect.selectedIndex];
-  const categoryName = selectedOpt ? selectedOpt.textContent : "Kiến thức chung";
   const difficulty = difficultySelect.value;
   const amount = amountSelect.value;
 
-  const query = new URLSearchParams({
-    source: "api",
-    category: category,
-    categoryName: categoryName,
-    difficulty: difficulty,
-    amount: amount
-  });
+  const index = categorySelect.selectedIndex;
+  let categoryName = "Kiến thức chung";
+  if (index >= 0) {
+    categoryName = categorySelect.options[index].textContent;
+  }
 
-  window.location.href = `quiz-play.html?${query.toString()}`;
+  const url =
+    "quiz-play.html?source=api" +
+    "&category=" + category +
+    "&categoryName=" + encodeURIComponent(categoryName) +
+    "&difficulty=" + difficulty +
+    "&amount=" + amount;
+
+  window.location.href = url;
 });
 
 function getDifficultyLabel(level) {
@@ -133,26 +126,31 @@ function getDifficultyBadgeClass(level) {
   if (level === "hard") return "badge HARD";
   return "badge MEDIUM text-dark";
 }
-
 async function loadCustomQuizzes() {
-  customQuizList.innerHTML = `
-    <div class="col-12">
-      <div class="card text-center py-4 text-secondary">Đang tải danh sách bộ đề...</div>
-    </div>
-  `;
+  customQuizList.innerHTML =
+    '<div class="col-12">' +
+      '<div class="card text-center py-4 text-secondary">Đang tải danh sách bộ đề...</div>' +
+    '</div>';
 
   try {
     const snapshot = await getDocs(collection(db, "customQuizzes"));
+    const docs = snapshot.docs;
     allCustomQuizzes = [];
 
-    snapshot.forEach((docSnap) => {
+    for (let i = 0; i < docs.length; i++) {
+      const docSnap = docs[i];
       const data = docSnap.data();
 
       let createdAtMs = 0;
-      if (data.createdAt && typeof data.createdAt.toMillis === "function") {
+      if (data.createdAt && data.createdAt.toMillis) {
         createdAtMs = data.createdAt.toMillis();
       } else if (data.createdAt instanceof Date) {
         createdAtMs = data.createdAt.getTime();
+      }
+
+      let count = 0;
+      if (Array.isArray(data.questions)) {
+        count = data.questions.length;
       }
 
       allCustomQuizzes.push({
@@ -161,24 +159,22 @@ async function loadCustomQuizzes() {
         category: data.category || "Tổng hợp",
         difficulty: data.difficulty || "medium",
         authorName: data.authorName || "Thành viên",
-        questionsCount: Array.isArray(data.questions) ? data.questions.length : 0,
+        questionsCount: count,
         createdAtMs: createdAtMs
       });
-    });
+    }
 
     renderCustomQuizzes();
   } catch (error) {
     console.log("Lỗi tải customQuizzes:", error.message);
-    customQuizList.innerHTML = `
-      <div class="col-12">
-        <div class="card border-danger bg-danger-subtle text-danger text-center py-4">
-          <p class="mb-2">Không tải được danh sách bộ đề từ Firebase.</p>
-          <div>
-            <button type="button" id="btn-retry-custom" class="btn btn-outline-danger btn-sm">Thử lại</button>
-          </div>
-        </div>
-      </div>
-    `;
+    customQuizList.innerHTML =
+      '<div class="col-12">' +
+        '<div class="card border-danger bg-danger-subtle text-danger text-center py-4">' +
+          '<p class="mb-2">Không tải được danh sách bộ đề từ Firebase.</p>' +
+          '<div><button type="button" id="btn-retry-custom" class="btn btn-outline-danger btn-sm">Thử lại</button></div>' +
+        '</div>' +
+      '</div>';
+
     document.getElementById("btn-retry-custom").addEventListener("click", loadCustomQuizzes);
   }
 }
@@ -191,10 +187,11 @@ function renderCustomQuizzes() {
   const filtered = [];
   for (let i = 0; i < allCustomQuizzes.length; i++) {
     const quiz = allCustomQuizzes[i];
-    const matchKeyword =
-      quiz.title.toLowerCase().includes(keyword) ||
-      quiz.category.toLowerCase().includes(keyword);
-    const matchDiff = diffFilter === "all" || quiz.difficulty === diffFilter;
+    const titleLower = quiz.title.toLowerCase();
+    const catLower = quiz.category.toLowerCase();
+
+    const matchKeyword = titleLower.includes(keyword) || catLower.includes(keyword);
+    const matchDiff = (diffFilter === "all") || (quiz.difficulty === diffFilter);
 
     if (matchKeyword && matchDiff) {
       filtered.push(quiz);
@@ -202,86 +199,64 @@ function renderCustomQuizzes() {
   }
 
   if (sortType === "oldest") {
-    filtered.sort((a, b) => a.createdAtMs - b.createdAtMs);
+    filtered.sort(function (a, b) {
+      return a.createdAtMs - b.createdAtMs; 
+    });
   } else if (sortType === "title") {
-    filtered.sort((a, b) => a.title.localeCompare(b.title, "vi"));
+    filtered.sort(function (a, b) {
+      return a.title.localeCompare(b.title, "vi"); 
+    });
   } else {
-    filtered.sort((a, b) => b.createdAtMs - a.createdAtMs);
+    filtered.sort(function (a, b) {
+      return b.createdAtMs - a.createdAtMs; 
+    });
   }
 
-  customQuizList.innerHTML = "";
-
   if (filtered.length === 0) {
-    const emptyCol = document.createElement("div");
-    emptyCol.className = "col-12";
-    const emptyCard = document.createElement("div");
-    emptyCard.className = "card text-center py-4 text-secondary";
-    emptyCard.textContent =
-      allCustomQuizzes.length === 0
-        ? "Chưa có bộ đề tự tạo nào trên Firestore."
-        : "Không tìm thấy bộ đề phù hợp.";
-    emptyCol.appendChild(emptyCard);
-    customQuizList.appendChild(emptyCol);
+    let message = "Không tìm thấy bộ đề phù hợp.";
+    if (allCustomQuizzes.length === 0) {
+      message = "Chưa có bộ đề tự tạo nào trên Firestore.";
+    }
+    customQuizList.innerHTML =
+      '<div class="col-12">' +
+        '<div class="card text-center py-4 text-secondary">' + message + '</div>' +
+      '</div>';
     return;
   }
 
-  let matchedCard = null;
-
+  let html = "";
   for (let i = 0; i < filtered.length; i++) {
     const quiz = filtered[i];
 
-    const col = document.createElement("div");
-    col.className = "col-12 col-md-4";
-
-    const card = document.createElement("div");
-    card.className = "card h-100 shadow-sm quiz-item";
+    let cardClass = "card h-100 shadow-sm quiz-item";
     if (presetQuizId && quiz.id === presetQuizId) {
-      card.classList.add("highlight-card");
-      matchedCard = card;
+      cardClass = cardClass + " highlight-card";
     }
 
-    const body = document.createElement("div");
-    body.className = "card-body d-flex flex-column justify-content-between gap-3";
+    const badgeClass = getDifficultyBadgeClass(quiz.difficulty);
+    const badgeText = getDifficultyLabel(quiz.difficulty);
+    const playUrl = "quiz-play.html?source=custom&id=" + encodeURIComponent(quiz.id);
 
-    const topWrap = document.createElement("div");
-
-    const topRow = document.createElement("div");
-    topRow.className = "d-flex justify-content-between align-items-start gap-2 mb-2";
-
-    const titleEl = document.createElement("h3");
-    titleEl.className = "h6 fw-bold mb-0";
-    titleEl.textContent = quiz.title;
-
-    const badge = document.createElement("span");
-    badge.className = getDifficultyBadgeClass(quiz.difficulty);
-    badge.textContent = getDifficultyLabel(quiz.difficulty);
-
-    topRow.appendChild(titleEl);
-    topRow.appendChild(badge);
-
-    const metaEl = document.createElement("p");
-    metaEl.className = "text-secondary small mb-0";
-    metaEl.textContent = `${quiz.category} • ${quiz.questionsCount} câu • Bởi: ${quiz.authorName}`;
-
-    topWrap.appendChild(topRow);
-    topWrap.appendChild(metaEl);
-
-    const playLink = document.createElement("a");
-    playLink.href = `quiz-play.html?source=custom&id=${encodeURIComponent(quiz.id)}`;
-    playLink.className = "btn btn-tvt btn-sm fw-semibold align-self-start";
-    playLink.textContent = "Làm bài";
-
-    body.appendChild(topWrap);
-    body.appendChild(playLink);
-    card.appendChild(body);
-    col.appendChild(card);
-    customQuizList.appendChild(col);
+    html +=
+      '<div class="col-12 col-md-4">' +
+        '<div class="' + cardClass + '">' +
+          '<div class="card-body d-flex flex-column justify-content-between gap-3">' +
+            '<div>' +
+              '<div class="d-flex justify-content-between align-items-start gap-2 mb-2">' +
+                '<h3 class="h6 fw-bold mb-0">' + quiz.title + '</h3>' +
+                '<span class="' + badgeClass + '">' + badgeText + '</span>' +
+              '</div>' +
+              '<p class="text-secondary small mb-0">' +
+                quiz.category + ' • ' + quiz.questionsCount + ' câu • Bởi: ' + quiz.authorName +
+              '</p>' +
+            '</div>' +
+            '<a href="' + playUrl + '" class="btn btn-tvt btn-sm fw-semibold align-self-start">Làm bài</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
   }
 
-  if (matchedCard && !hasScrolledToPreset) {
-    hasScrolledToPreset = true;
-    matchedCard.scrollIntoView({ behavior: "smooth", block: "center" });
-  }
+  customQuizList.innerHTML = html;
 }
 
 customSearch.addEventListener("input", renderCustomQuizzes);

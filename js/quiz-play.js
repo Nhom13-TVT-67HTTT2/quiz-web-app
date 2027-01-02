@@ -218,14 +218,14 @@ async function loadFromFirestore() {
       showError("Bộ đề này hiện chưa có câu hỏi nào.");
       return false;
     }
-    let opts;
-    if (Array.isArray(q.options)) {
-      opts = q.options; 
-    } else {
-      opts = []; }
     const list = [];
     for (let i = 0; i < data.questions.length; i++) {
       const q = data.questions[i];
+       let opts;
+      if (Array.isArray(q.options)) {
+      opts = q.options; 
+      } else {
+      opts = []; }
       list.push({
         question: q.question || "",
         options: opts,
@@ -332,17 +332,6 @@ function startTimer() {
     }
   }
   timerId = setInterval(countDown, 1000);
-}
-
-let displayName = "Khách";
-if (user) {
-  if (user.displayName) {
-    displayName = user.displayName;
-  } else if (user.email) {
-    displayName = user.email;
-  } else {
-    displayName = "Thành viên";
-  }
 }
 
 function handleManualSubmit() {
